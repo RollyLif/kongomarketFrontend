@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "login": "Login",
+    "register": "Register",
+    "logout" : "Logout"
+  },
+  "common": {
+    "search": "Search for a product..."
+    
+  },
+  "footer": {
+    "description": "Your trusted marketplace for quality products at the best price.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  },
+  "login": 
+  {
+    "login": "Login",
+    "email": "Email",
+    "password": "password"
+
+  }
+}

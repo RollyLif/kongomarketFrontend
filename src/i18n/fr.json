@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "shop": "Boutique",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "logout": "Déconnexion"
+  },
+  "common": {
+    "search": "Rechercher un produit..."
+  },
+  "footer": {
+    "description": "Votre marché de confiance pour des produits de qualité au meilleur prix.",
+    "quickLinks": "Liens Rapides",
+    "contact": "Contact",
+    "rights": "Tous droits réservés."
+  },
+  "login": 
+  {
+    "login": "Connexion",
+    "email": "Email",
+    "password": "Mot de passe"
+
+  }
+}

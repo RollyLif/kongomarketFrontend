@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  /* Définition des couleurs personnalisées */
+  --color-kongo-red: #E31E24;
+  --color-kongo-blue: #0055A4;
+  --color-kongo-dark: #1A1A1A;
+  --color-kongo-light: #F8F9FA;
+}
+
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.animate-progress {
+  animation: progress 1.5s infinite linear;
+}
+
+/* Force Leaflet à rester sous les éléments d'interface utilisateur */
+.leaflet-container {
+    z-index: 0 !important;
+}
+
+/* Si vous utilisez des contrôles Leaflet (zoom +/-), assurez-vous qu'ils ne dépassent pas non plus */
+.leaflet-control-container {
+    z-index: 1 !important;
+}
