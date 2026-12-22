@@ -24,6 +24,7 @@ import Register from './pages/auth/Register';
 import VerifyOtp from './pages/auth/VerifyOtp';
 import ResetPassword from './pages/auth/ResetPassword';
 import ForgotPassword from './pages/auth/ForgotPassword';
+import NotFound from './pages/auth/NotFound';
 
 const Profile = () => <h1 className="py-10 text-2xl text-center">Mon Profil (Page Protégée)</h1>;
 
@@ -85,7 +86,7 @@ function App() {
             <Route path="/admin/units" element={ user?.role === 'ADMIN' ? <AdminUnits /> : <Navigate to="/" replace /> } />
           </Route>
           
-          <Route path="*" element={<div className="py-20 text-center">Page non trouvée</div>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       
