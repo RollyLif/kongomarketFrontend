@@ -19,16 +19,17 @@ api.interceptors.response.use(
   (error) => {
     if (error.response) {
       const status = error.response.status;
+      const currentPath = window.location.pathname;
 
-      if (status === 401 || status === 403) {
-        const isBanned = error.response.data &&
-                         (error.response.data.message === "Ce compte est banni ou désactivé." ||
-                          error.response.data === "Ce compte est banni ou désactivé.");
+      // Ne pas rediriger si on est déjà sur la page de login
+      if ((status === 401 || status === 403) && currentPath !== '/login') {
+        const isBanned = error.response.data?.message === "Ce compte est banni ou désactivé.";
 
         if (isBanned) {
           window.location.href = '/login?error=banned';
-        } else if (status === 401) {
-          window.location.href = '/login?error=expired';
+        } else {
+          // Au lieu de rediriger brutalement, on peut aussi laisser le AuthContext gérer
+          // window.location.href = '/login?error=expired'; 
         }
       }
     }
