@@ -125,12 +125,28 @@ const VendorProducts = () => {
                   <td className="p-6 font-black text-kongo-dark">{product.prix} $</td>
                   <td className="p-6">
                     <span className="px-3 py-1 rounded-full text-[10px] font-black bg-green-50 text-green-600">
-                      {product.quantifiable ? `${product.stock} ${product.unit?.nom || 'unité'}` : 'Illimité'}
+                      {product.quantifiable ? `${product.stock} ${product.unit?.nom || 'unité'}` : 'disponible'}
                     </span>
                   </td>
                   <td className="p-6">
                     <div className="flex justify-end gap-2">
-                      <button onClick={() => { setSelectedProduct(product); setIsStockModalOpen(true); }} className="p-2.5 bg-gray-50 text-gray-600 hover:bg-kongo-red hover:text-white rounded-xl transition-all"><TrendingUp size={16} /></button>
+                      <button 
+                        onClick={() => { 
+                          if (product.quantifiable) {
+                            setSelectedProduct(product); 
+                            setIsStockModalOpen(true); 
+                          }
+                        }} 
+                        disabled={!product.quantifiable}
+                        title={!product.quantifiable ? "Action impossible : Produit non quantifiable" : "Approvisionner"}
+                        className={`p-2.5 rounded-xl transition-all ${
+                          product.quantifiable 
+                            ? "bg-gray-50 text-gray-600 hover:bg-kongo-red hover:text-white" 
+                            : "bg-gray-100 text-gray-300 cursor-not-allowed opacity-50"
+                        }`}
+                      >
+                        <TrendingUp size={16} />
+                      </button>
                       <button onClick={() => { setSelectedProduct(product); setIsEditModalOpen(true); }} className="p-2.5 bg-gray-50 text-gray-600 hover:bg-kongo-dark hover:text-white rounded-xl transition-all"><Edit3 size={16} /></button>
                       <button onClick={() => handleDelete(product.id)} className="p-2.5 bg-gray-50 text-gray-400 hover:bg-red-50 hover:text-red-600 rounded-xl transition-all"><Trash2 size={16} /></button>
                     </div>

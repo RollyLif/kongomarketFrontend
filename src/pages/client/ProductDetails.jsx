@@ -109,7 +109,11 @@ const ProductDetails = () => {
                   +
                 </button>
               </div>
-              <p className="text-sm text-gray-400">{product.stock} unités disponibles</p>
+              {product.quantifiable && (
+                <p className="text-sm text-gray-400">
+                  {product.stock} {product.unit?.nom || 'unités'} disponibles
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
