@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
-import { useAuth } from '../../context/AuthContext'; // 👈 Import ajouté
+import { useAuth } from '../../context/AuthContext';
 import { ChevronLeft, ShoppingCart, ShieldCheck, Truck, Zap } from 'lucide-react';
 import api from '../../api/axios';
 
@@ -12,13 +12,14 @@ const ProductDetails = () => {
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
   
-  const { addToCart, clearCart } = useCart(); // 👈 clearCart ajouté
-  const { user } = useAuth(); // 👈 user ajouté
+  const { addToCart, clearCart } = useCart(); 
+  const { user } = useAuth();
 
   useEffect(() => {
     const fetchProduct = async () => {
       try {
         const response = await api.get(`/products/${id}`);
+        console.log(response);
         setProduct(response.data);
       } catch (err) {
         console.error("Erreur lors du chargement du produit", err);
@@ -30,7 +31,7 @@ const ProductDetails = () => {
   }, [id]);
 
   const handleAddToCart = () => {
-    addToCart(product, quantity); // 👈 Utilise la quantité choisie
+    addToCart(product, quantity);
   };
 
   const handleBuyNow = () => {
@@ -46,7 +47,7 @@ const ProductDetails = () => {
       }
   };
 
-  const maxAllowed = product.quantifiable ? product.stock : 10;
+  const maxAllowed = product?.quantifiable ? product.stock : 10;
 
   if (loading) return <div className="h-screen flex justify-center items-center">Chargement...</div>;
   if (!product) return <div className="text-center py-20">Produit non trouvé.</div>;
