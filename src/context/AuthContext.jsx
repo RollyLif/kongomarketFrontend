@@ -31,6 +31,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const response = await api.post('/auth/login', { email, motDePasse });
       if (response.status === 200) {
+        await new Promise(resolve => setTimeout(resolve, 100));
         const userData = await fetchUserProfile();
         return { success: true, user: userData };
       }

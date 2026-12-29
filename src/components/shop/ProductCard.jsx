@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext'; // 1. Importez le hook
 
 const ProductCard = ({ product }) => {
-  const { addToCart } = useCart(); // 2. Récupérez la fonction
+  const { addToCart } = useCart();
 
   // 3. Fonction pour gérer l'ajout sans déclencher le lien de la carte
   const handleAddToCart = (e) => {
-    e.preventDefault(); // Empêche la navigation vers la page détail
-    e.stopPropagation(); // Empêche l'événement de remonter au Link parent
+    e.preventDefault(); 
+    e.stopPropagation();
     addToCart(product);
   };
 
@@ -65,7 +65,7 @@ const ProductCard = ({ product }) => {
           </div>
         </div>
         
-        {product.stock <= 5 && product.stock > 0 && (
+        {product.quantifiable && product.stock <= 5 && product.stock > 0 && (
           <div className="bg-orange-50 text-orange-600 text-[10px] text-center py-1 font-medium">
             Plus que {product.stock} articles en stock !
           </div>
