@@ -7,6 +7,7 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isBackendStarting, setIsBackendStarting] = useState(false);
 
   const fetchUserProfile = async () => {
     try {
@@ -21,7 +22,15 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const checkAuth = async () => {
+      // Si après 2 secondes le backend n'a pas répondu, on active l'alerte réveil
+      const timer = setTimeout(() => {
+        setIsBackendStarting(true);
+      }, 2000);
+
       await fetchUserProfile();
+      
+      clearTimeout(timer);
+      setIsBackendStarting(false);
       setLoading(false);
     };
     checkAuth();
@@ -118,11 +127,55 @@ export const AuthProvider = ({ children }) => {
     }
 };
 
-  return (
+      return (
     <AuthContext.Provider value={{ user, login, logout, googleLogin, register, verifyOtp, forgotPassword, resetPassword, loading }}>
-      {!loading && children}
+      {loading ? (
+        <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#F8F9FA]">
+          <div className="relative flex items-center justify-center">
+            
+            {/* 1. Le Spinner (Cercle extérieur) */}
+            <div className="w-28 h-28 border-[3px] border-gray-200 border-t-red-600 rounded-full animate-spin"></div>
+            
+            {/* 2. Le Halo (Petit effet d'ombre interne pour la profondeur) */}
+            <div className="absolute w-24 h-24 rounded-full bg-white shadow-sm flex items-center justify-center border border-gray-50">
+              
+              {/* 3. Le Logo (Arrondi parfait) */}
+              <div className="w-20 h-20 overflow-hidden rounded-full shadow-inner">
+                <img 
+                  src="/logo.png" 
+                  alt="Logo"
+                  className="w-full h-full object-cover transform scale-110" // scale-110 pour bien remplir le cercle
+                />
+              </div>
+              
+            </div>
+          </div>
+          
+          {/* 4. Texte de chargement élégant */}
+          <div className="mt-8 flex flex-col items-center">
+            <span className="text-sm font-bold tracking-widest uppercase text-gray-400 animate-pulse">
+              Chargement
+            </span>
+            {/* Barre de progression discrète en dessous du texte */}
+            <div className="w-12 h-[2px] bg-gray-100 mt-2 overflow-hidden">
+              <div className="w-full h-full bg-red-600 animate-[loading-bar_1.5s_infinite]"></div>
+            </div>
+          </div>
+
+          {/* Style CSS pour l'animation de la petite barre (à mettre dans votre index.css idéalement) */}
+          <style>{`
+            @keyframes loading-bar {
+              0% { transform: translateX(-100%); }
+              100% { transform: translateX(100%); }
+            }
+          `}</style>
+        </div>
+      ) : (
+        children
+      )}
     </AuthContext.Provider>
   );
+
 };
 
 export const useAuth = () => useContext(AuthContext);
