@@ -156,7 +156,7 @@ const AdminUsers = () => {
                   </select>
                 </td>
                 <td className="p-6">
-                  <span className={`px-3 py-1 rounded-full text-[10px] font-black \${user.isActif ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
+                  <span className={`px-3 py-1 rounded-full text-[10px] font-black ${user.isActif ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
                     {user.isActif ? 'ACTIF' : 'BANNI'}
                   </span>
                 </td>
@@ -169,7 +169,7 @@ const AdminUsers = () => {
                     {user.isActif ? <ShieldAlert size={20}/> : <UserCheck size={20}/>}
                   </button>
                   <button 
-                    disabled={isProcessing}
+                    disabled={true}
                     onClick={() => handleDelete(user.id)} 
                     className="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-red-500 disabled:opacity-50"
                   >

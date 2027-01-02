@@ -148,7 +148,7 @@ const VendorProducts = () => {
                         <TrendingUp size={16} />
                       </button>
                       <button onClick={() => { setSelectedProduct(product); setIsEditModalOpen(true); }} className="p-2.5 bg-gray-50 text-gray-600 hover:bg-kongo-dark hover:text-white rounded-xl transition-all"><Edit3 size={16} /></button>
-                      <button onClick={() => handleDelete(product.id)} className="p-2.5 bg-gray-50 text-gray-400 hover:bg-red-50 hover:text-red-600 rounded-xl transition-all"><Trash2 size={16} /></button>
+                      <button onClick={() => handleDelete(product.id)} disabled={true} className="p-2.5 bg-gray-50 text-gray-400 hover:bg-red-50 hover:text-red-600 rounded-xl transition-all"><Trash2 size={16} /></button>
                     </div>
                   </td>
                 </tr>
